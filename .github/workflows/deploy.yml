@@ -1,6 +1,6 @@
 name: Deploy to Cloudflare Pages
 
-# 合并到 main 后自动构建并部署到 https://dshtui.com/
+# 合并到 main 后自动构建并部署到 https://tui.chimneys.ai/
 # 需要先在仓库 Secrets 里配置 CLOUDFLARE_API_TOKEN（Cloudflare 后台 → My Profile → API Tokens，
 # 权限：Cloudflare Pages:Edit + Account:Read，作用域限定本账号）。
 # 也可在 Cloudflare Pages 后台直接连接本仓库（更省事，还自带 PR 预览）。
@@ -34,7 +34,7 @@ jobs:
       - name: 构建站点与 SEO 产物
         run: npm run build
         env:
-          SITE_URL: https://dshtui.com/
+          SITE_URL: https://tui.chimneys.ai/
           GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
           BING_SITE_VERIFICATION: ${{ secrets.BING_SITE_VERIFICATION }}
           BAIDU_SITE_VERIFICATION: ${{ secrets.BAIDU_SITE_VERIFICATION }}
@@ -42,5 +42,5 @@ jobs:
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: d3ae428a9add73f2f7ac6ea0a5787733
+          accountId: f8d50f0199d208eb540045a9b94fcb8b
           command: pages deploy dist --project-name=dshtui

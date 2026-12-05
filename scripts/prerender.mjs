@@ -13,7 +13,7 @@ const [{ render, SEO_ROUTES, GUIDE_PAGES, PETS }, template] = await Promise.all(
   readFile(indexPath, 'utf8'),
 ])
 
-const DEFAULT_SITE_URL = 'https://dshtui.com/'
+const DEFAULT_SITE_URL = 'https://tui.chimneys.ai/'
 const configuredSiteUrl = process.env.SITE_URL?.trim() || DEFAULT_SITE_URL
 const siteUrl = new URL(configuredSiteUrl)
 siteUrl.hash = ''

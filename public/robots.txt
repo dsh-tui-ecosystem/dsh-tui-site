@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dshtui.com/sitemap.xml
+Sitemap: https://tui.chimneys.ai/sitemap.xml

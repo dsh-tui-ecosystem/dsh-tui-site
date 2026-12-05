@@ -39,7 +39,7 @@ npm run build      # 生产构建（含预渲染与 SEO 检查）
 
 ## 分支与发布
 
-- `main`：正式分支，合并后自动部署到 https://dshtui.com/
+- `main`：正式分支，合并后自动部署到 https://tui.chimneys.ai/
 - 发布由 GitHub Actions 完成：合并到 `main` → CI 构建 → Cloudflare Pages 部署
 
 有任何疑问，开 Issue 或到 [GitHub Discussions](https://github.com/dsh-tui-ecosystem/dsh-tui-site/discussions) 讨论。

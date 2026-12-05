@@ -10,7 +10,7 @@
 欢迎社区共同维护！本仓库由 `dsh-tui-ecosystem` 组织托管，公开协作流程：
 
 - 任何人可 **Fork + PR** 贡献代码、文案与内容；`main` 分支受保护，需 review 后合并
-- 合并到 `main` 后自动构建并部署到 <https://dshtui.com/>
+- 合并到 `main` 后自动构建并部署到 <https://tui.chimneys.ai/>
 - 插件收录：直接修改 [`public/plugins/plugins.json`](public/plugins/plugins.json) 提 PR，或在官网插件市场页在线提交
 - 详细流程见 [CONTRIBUTING.md](CONTRIBUTING.md)
 
@@ -30,7 +30,7 @@ npm run build    # 构建到 dist/
 
 要求 Node ^22.19 或 ≥24。
 
-生产构建会把所有内容页预渲染为完整 HTML，并默认使用 `https://dshtui.com/` 生成绝对 canonical、`og:url` 和 `sitemap.xml`。其他部署可通过环境变量覆盖：
+生产构建会把所有内容页预渲染为完整 HTML，并默认使用 `https://tui.chimneys.ai/` 生成绝对 canonical、`og:url` 和 `sitemap.xml`。其他部署可通过环境变量覆盖：
 
 ```sh
 SITE_URL=https://example.com/ npm run build
@@ -54,4 +54,4 @@ SITE_URL=https://example.com/ npm run build
 - 可在 GitHub Actions Secrets 中配置 `GOOGLE_SITE_VERIFICATION`、`BING_SITE_VERIFICATION`、`BAIDU_SITE_VERIFICATION`，部署时自动注入对应站长平台验证标签；不要把验证 token 直接提交到仓库。
 - `public/_headers` 提供适用于支持 `_headers` 规则的静态托管平台的长期资源缓存配置。
 - `deploy/nginx.conf.example` 提供 Nginx 的缓存、gzip 与 404 配置示例。
-- 上线后仍需在 Google Search Console、Bing Webmaster Tools 和百度搜索资源平台验证域名、提交 `https://dshtui.com/sitemap.xml`，并请求重新抓取首页；代码优化本身不能保证特定关键词排名。
+- 上线后仍需在 Google Search Console、Bing Webmaster Tools 和百度搜索资源平台验证域名、提交 `https://tui.chimneys.ai/sitemap.xml`，并请求重新抓取首页；代码优化本身不能保证特定关键词排名。
