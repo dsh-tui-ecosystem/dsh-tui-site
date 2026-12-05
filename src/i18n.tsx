@@ -228,7 +228,7 @@ export const NAV_LINKS: { href: string; label: Pair }[] = [
 export const NAV_SECONDARY: { href: string | Pair; label: Pair; external?: boolean; wideOnly?: Lang[] }[] = [
   { href: { zh: '/plugins/', en: '/en/plugins/' }, label: { zh: '插件市场', en: 'Plugins' } },
   { href: { zh: '/pets/', en: '/en/pets/' }, label: { zh: '桌宠', en: 'Desk pets' }, wideOnly: ['en'] },
-  { href: 'https://join.dshtui.com/', label: { zh: '加入生态', en: 'Join the ecosystem' }, external: true },
+  { href: 'https://tui-join.chimneys.ai/', label: { zh: '加入生态', en: 'Join the ecosystem' }, external: true },
 ]
 
 /** 首屏徽章。原本四条（npm / license / status / 收录）在页面别处都各有一份：

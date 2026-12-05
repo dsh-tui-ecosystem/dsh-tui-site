@@ -26,7 +26,7 @@ function QrFrame({ src, alt, pending }: { src: string; alt: string; pending: str
  * 现在拆成两处各司其职：这里是正文级的邀请，二维码给到可扫的尺寸；
  * 页脚只留一列文字链接指回来，不重复放同一张图。
  *
- * id 保持 contact：插件页是直链 dshtui.com/#contact 过来的。
+ * id 保持 contact：插件页是直链 tui.chimneys.ai/#contact 过来的。
  */
 export default function Community() {
   const t = useT()

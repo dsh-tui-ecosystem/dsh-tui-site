@@ -16,4 +16,4 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
-      - run: SITE_URL=https://dshtui.com/ npm run build
+      - run: SITE_URL=https://tui.chimneys.ai/ npm run build

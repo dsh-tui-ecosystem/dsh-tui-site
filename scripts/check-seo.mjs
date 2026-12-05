@@ -10,7 +10,7 @@ const expectedRoutes = [
 ]
 const petRoutes = new Set(['/pets/', '/en/pets/'])
 const petSets = ['deepy-whale', 'deepy-terminal', 'whale-girl-emoji']
-const DEFAULT_SITE_URL = 'https://dshtui.com/'
+const DEFAULT_SITE_URL = 'https://tui.chimneys.ai/'
 const siteUrl = new URL(process.env.SITE_URL?.trim() || DEFAULT_SITE_URL)
 siteUrl.hash = ''
 siteUrl.search = ''
@@ -228,7 +228,7 @@ for (const route of [...expectedRoutes, '/plugins/', '/en/plugins/']) {
 }
 record(sitemapLocations.length === expectedRoutes.length + 2, 'sitemap: unexpected or duplicate URLs')
 record((sitemap.match(/hreflang="x-default"/g) ?? []).length === expectedRoutes.length + 2, 'sitemap: x-default annotations incomplete')
-record(!sitemap.includes('join.dshtui.com'), 'sitemap: cross-domain URL should not be listed')
+record(!sitemap.includes('tui-join.chimneys.ai'), 'sitemap: cross-domain URL should not be listed')
 
 const robots = await readFile(path.join(distDir, 'robots.txt'), 'utf8')
 const sitemapDirectives = robots.match(/^Sitemap:\s*.+$/gim) ?? []

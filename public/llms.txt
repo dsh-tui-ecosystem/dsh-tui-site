@@ -2,7 +2,7 @@
 
 > dsh-TUI is a Claude Code-style fullscreen terminal interface plugin for DeepSeek Harness (DSH). It is community-maintained, open source, and available for Windows, macOS, and Linux.
 
-Canonical website: https://dshtui.com/
+Canonical website: https://tui.chimneys.ai/
 
 ## Names and identity
 
@@ -24,17 +24,17 @@ dsh-tui
 
 ## Primary pages
 
-- [Chinese homepage](https://dshtui.com/): project overview, screenshots, features, installation, commands, architecture, and FAQ
-- [English homepage](https://dshtui.com/en/): English project overview
-- [Getting started](https://dshtui.com/getting-started/): requirements, installation, launch, resume, and updates
-- [Features](https://dshtui.com/features/): terminal interaction, agent status, session workflow, and performance
-- [Commands](https://dshtui.com/commands/): slash-command reference
-- [Shortcuts](https://dshtui.com/shortcuts/): keyboard, mouse, clipboard, and terminal compatibility
-- [Architecture](https://dshtui.com/architecture/): plugin mounting, rendering, virtualization, and security boundaries
-- [FAQ](https://dshtui.com/faq/): naming, installation, platforms, updates, and troubleshooting
-- [Plugin marketplace](https://dshtui.com/plugins/): curated dsh-TUI and DSH community extensions
-- [English plugin marketplace](https://dshtui.com/en/plugins/): English catalog of community plugins, themes, skills, and TUI extensions
-- [Desk pets](https://dshtui.com/pets/): live preview of the Deepy whale, Deepy terminal edition, and Whale Girl pixel desk-pet animations reacting to agent hook events ([English](https://dshtui.com/en/pets/))
+- [Chinese homepage](https://tui.chimneys.ai/): project overview, screenshots, features, installation, commands, architecture, and FAQ
+- [English homepage](https://tui.chimneys.ai/en/): English project overview
+- [Getting started](https://tui.chimneys.ai/getting-started/): requirements, installation, launch, resume, and updates
+- [Features](https://tui.chimneys.ai/features/): terminal interaction, agent status, session workflow, and performance
+- [Commands](https://tui.chimneys.ai/commands/): slash-command reference
+- [Shortcuts](https://tui.chimneys.ai/shortcuts/): keyboard, mouse, clipboard, and terminal compatibility
+- [Architecture](https://tui.chimneys.ai/architecture/): plugin mounting, rendering, virtualization, and security boundaries
+- [FAQ](https://tui.chimneys.ai/faq/): naming, installation, platforms, updates, and troubleshooting
+- [Plugin marketplace](https://tui.chimneys.ai/plugins/): curated dsh-TUI and DSH community extensions
+- [English plugin marketplace](https://tui.chimneys.ai/en/plugins/): English catalog of community plugins, themes, skills, and TUI extensions
+- [Desk pets](https://tui.chimneys.ai/pets/): live preview of the Deepy whale, Deepy terminal edition, and Whale Girl pixel desk-pet animations reacting to agent hook events ([English](https://tui.chimneys.ai/en/pets/))
 
 ## Authoritative project links
 
