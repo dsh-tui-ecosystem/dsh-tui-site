@@ -209,8 +209,8 @@ export default function TerminalDemo() {
 
   return (
     <div
-      className="relative overflow-hidden rounded-lg border border-line"
-      style={{ background: 'var(--term-bg)', boxShadow: 'var(--term-shadow)' }}
+      className="relative overflow-hidden rounded-2xl border"
+      style={{ background: 'var(--term-bg)', borderColor: 'var(--surface-border)', boxShadow: 'var(--term-shadow)' }}
     >
       {/* window chrome */}
       <div
@@ -224,7 +224,7 @@ export default function TerminalDemo() {
           dsh-tui — fullscreen · 120×36
         </span>
         <span className="font-mono2 ml-auto hidden text-[11px] sm:block" style={{ color: 'var(--term-faint)' }}>
-          dsh-TUI v0.1
+          dsh-TUI v0.21
         </span>
       </div>
 

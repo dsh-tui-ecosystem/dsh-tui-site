@@ -19,10 +19,10 @@ interface Props {
 export default function SectionHead({ title, desc, align = 'start' }: Props) {
   const centered = align === 'center'
   return (
-    <Reveal className={`mb-10 ${centered ? 'text-start sm:text-center' : ''}`}>
-      <h2 className="text-[clamp(28px,24px+1.2vw,44px)] font-bold leading-tight tracking-[-0.015em] text-head">{title}</h2>
+    <Reveal className={`mb-12 ${centered ? 'text-start sm:text-center' : ''}`}>
+      <h2 className="text-[clamp(28px,24px+1.25vw,44px)] font-bold leading-[1.15] tracking-[-0.025em] text-head">{title}</h2>
       {desc && (
-        <p className={`mt-3 max-w-2xl text-[14px] leading-[1.9] text-dim ${centered ? 'sm:mx-auto' : ''}`}>
+        <p className={`mt-3.5 max-w-2xl text-[14.5px] leading-[1.85] text-dim ${centered ? 'sm:mx-auto' : ''}`}>
           {desc}
         </p>
       )}

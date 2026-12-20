@@ -86,6 +86,20 @@ const PATHS = {
       <circle cx="12" cy="14" r="8" />
     </>
   ),
+  maximize: (
+    <>
+      <path d="M15 3h6v6" />
+      <path d="m21 3-7 7" />
+      <path d="m3 21 7-7" />
+      <path d="M9 21H3v-6" />
+    </>
+  ),
+  x: (
+    <>
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </>
+  ),
 } as const
 
 export type IconName = keyof typeof PATHS

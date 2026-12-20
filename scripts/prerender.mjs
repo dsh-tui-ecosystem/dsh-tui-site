@@ -28,7 +28,7 @@ const ECOSYSTEM_URL = 'https://github.com/dsh-tui-ecosystem'
 const NPM_URL = 'https://www.npmjs.com/package/@deepseek-harness-tui/dsh-tui'
 
 /** Current npm release; keep in step with the first changelog entry. */
-const RELEASE_VERSION = '0.16.1'
+const RELEASE_VERSION = '0.21.3'
 const BRAND_ALIASES = ['DSHTUI', 'dsh-tui', 'DSH TUI', 'DeepSeek Harness Terminal Interface']
 const BRAND_KEYWORDS = ['dsh-TUI', 'DSHTUI', 'dsh-tui', 'DSH TUI', 'DSH', 'DeepSeek Harness', 'DeepSeek Harness TUI']
 
@@ -123,12 +123,12 @@ function softwareNode(route) {
     operatingSystem: 'Windows, macOS, Linux',
     inLanguage: route.locale,
     description: route.description,
-    softwareRequirements: 'Node.js ^22.19 or >=24; pnpm 11+; DeepSeek Harness',
+    softwareRequirements: 'Node.js ^24.22.3 or >=26.13.1; pnpm 10+; DeepSeek Harness',
     license: `${REPOSITORY_URL}/blob/main/LICENSE`,
     downloadUrl: NPM_URL,
     installUrl: NPM_URL,
     codeRepository: REPOSITORY_URL,
-    image: routeUrl('/shots/splash.png'),
+    image: routeUrl('/shots/readme-f-workspace-zh-light.webp'),
     keywords: BRAND_KEYWORDS,
     isAccessibleForFree: true,
     publisher: { '@id': entityUrl('#project') },

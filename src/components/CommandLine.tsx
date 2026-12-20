@@ -26,12 +26,18 @@ export default function CommandLine({
 }) {
   return (
     <div
-      className={`font-mono2 flex items-start gap-1.5 border ${
-        tone === 'panel' ? 'rounded-md border-line px-3.5 py-2.5' : 'rounded border-soft px-3 py-2'
+      className={`font-mono2 flex items-start gap-2 border ${
+        tone === 'panel'
+          ? 'rounded-xl px-4 py-3'
+          : 'rounded-xl px-3.5 py-2.5'
       } ${className}`}
-      style={{ background: tone === 'panel' ? 'var(--panel)' : 'var(--bg-2)' }}
+      style={{
+        background: tone === 'panel' ? 'var(--surface-strong)' : 'var(--bg-2)',
+        borderColor: 'var(--surface-border)',
+        boxShadow: tone === 'panel' ? 'var(--card-shadow)' : undefined,
+      }}
     >
-      <code className="min-w-0 flex-1 pt-px text-[12px] leading-[1.7] text-mist3 [word-break:keep-all]">
+      <code className="min-w-0 flex-1 pt-0.5 text-[12px] leading-[1.7] text-mist3 [word-break:keep-all]">
         {command}
       </code>
       <CopyButton text={command} />

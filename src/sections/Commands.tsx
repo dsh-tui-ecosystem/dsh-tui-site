@@ -30,26 +30,26 @@ export default function Commands() {
   }
 
   return (
-    <section id="commands" className="py-24">
+    <section id="commands" className="py-24 sm:py-28" style={{ background: 'var(--bg-2-glass)' }}>
       <div className="mx-auto max-w-6xl px-page">
         <SectionHead
           title={t(strings['commands.title'])}
           desc={t(strings['commands.desc'])}
         />
 
-        <div className="overflow-hidden rounded-lg border border-line" style={{ background: 'var(--panel)' }}>
+        <div className="apple-card overflow-hidden">
           {GROUPS.map((g, i) => (
-            <Reveal key={g.name.zh} delay={i * 50}>
+            <Reveal key={g.name.zh} delay={i * 45}>
               <div
-                className={`grid gap-3 px-5 py-4 sm:grid-cols-[150px_1fr] sm:items-start ${
+                className={`grid gap-3 px-6 py-5 sm:grid-cols-[164px_1fr] sm:items-start ${
                   i > 0 ? 'border-t border-soft' : ''
                 }`}
               >
-                <div className="font-mono2 flex items-baseline gap-2 pt-1">
-                  <span className="text-[13px] font-semibold text-head">{g.name[lang]}</span>
-                  <span className="text-[10.5px] text-faint">{g.en}</span>
+                <div className="font-mono2 flex items-baseline gap-2 pt-1.5">
+                  <span className="text-[13.5px] font-semibold text-head">{g.name[lang]}</span>
+                  <span className="text-[11px] text-faint">{g.en}</span>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-2">
                   {g.cmds.map((c) => (
                     <button
                       key={c}

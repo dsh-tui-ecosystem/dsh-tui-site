@@ -85,10 +85,10 @@ export default function Hero() {
             {BADGES.map((b) => (
               <span
                 key={b.k.zh}
-                className="font-mono2 rounded border border-line px-2 py-1 text-[11px] text-dim"
-                style={{ background: 'var(--badge-bg)' }}
+                className="font-mono2 rounded-full border px-3 py-1 text-[11px] text-dim shadow-sm"
+                style={{ background: 'var(--badge-bg)', borderColor: 'var(--surface-border)' }}
               >
-                <span className="text-mist2">{b.k[lang]}</span>
+                <span className="text-mist2 font-medium">{b.k[lang]}</span>
                 <span className="mx-1.5 text-faint">·</span>
                 {b.v[lang]}
               </span>
@@ -164,21 +164,23 @@ export default function Hero() {
           <div className="enter mt-6 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:items-center" style={{ ['--enter-d' as never]: '420ms' }}>
             <a
               href="/downloads/dsh-tui-setup.zip"
-              className="btn-press btn-shine flex w-full items-center justify-center gap-2 whitespace-nowrap rounded bg-[var(--mist-solid)] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[var(--mist-solid-hover)] min-[420px]:w-auto"
+              className="btn-press btn-shine flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--mist-solid)] px-5 py-2.5 text-[14px] font-semibold text-white shadow-sm transition-colors hover:bg-[var(--mist-solid-hover)] min-[420px]:w-auto"
             >
               <Icon name="download" size={15} weight={2} />
               {t(strings['hero.cta.bundle'])}
             </a>
             <a
               href="#install"
-              className="btn-press group flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded border border-line px-5 py-2.5 text-[14px] text-dim transition-colors hover:border-[var(--mist)] hover:text-mist3 min-[420px]:w-auto"
+              className="btn-press group flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-5 py-2.5 text-[14px] text-dim transition-colors hover:border-[var(--mist)] hover:text-mist3 min-[420px]:w-auto"
+              style={{ background: 'var(--surface)', borderColor: 'var(--surface-border)' }}
             >
               {t(strings['hero.cta.start'])}
               <Icon name="arrow-right" size={14} className="transition-transform group-hover:translate-x-0.5" />
             </a>
             <a
               href="#showcase"
-              className="btn-press flex w-full items-center justify-center whitespace-nowrap rounded border border-line px-5 py-2.5 text-[14px] text-dim transition-colors hover:border-[var(--mist)] hover:text-mist3 min-[420px]:w-auto"
+              className="btn-press flex w-full items-center justify-center whitespace-nowrap rounded-full border px-5 py-2.5 text-[14px] text-dim transition-colors hover:border-[var(--mist)] hover:text-mist3 min-[420px]:w-auto"
+              style={{ background: 'var(--surface)', borderColor: 'var(--surface-border)' }}
             >
               {t(strings['hero.cta.showcase'])}
             </a>
@@ -191,7 +193,7 @@ export default function Hero() {
               </span>
             ))}
           </div>
-          <div className="enter font-mono2 mt-2.5 text-[11.5px] text-faint" style={{ ['--enter-d' as never]: '500ms' }}>Node ^22.19 / ≥24 · pnpm 11+</div>
+          <div className="enter font-mono2 mt-2.5 text-[11.5px] text-faint" style={{ ['--enter-d' as never]: '500ms' }}>Node ^24.22.3 / ≥26.13.1 · pnpm 10+</div>
         </div>
 
         {/* right: live terminal。enter-r 负责入场，terminal-tilt 负责指针倾斜，

@@ -9,11 +9,11 @@ import { strings, useT } from '../i18n'
 function QrFrame({ src, alt, pending }: { src: string; alt: string; pending: string }) {
   const [failed, setFailed] = useState(false)
   return (
-    <div className="img-outline relative flex h-44 w-44 items-center justify-center overflow-hidden rounded-md bg-white">
+    <div className="img-outline relative flex h-44 w-44 items-center justify-center overflow-hidden rounded-2xl bg-white p-2 shadow-sm">
       {failed ? (
         <span className="font-mono2 text-[10px] text-[#616c84]">{pending}</span>
       ) : (
-        <img src={src} alt={alt} className="h-full w-full object-contain" onError={() => setFailed(true)} />
+        <img src={src} alt={alt} className="h-full w-full rounded-lg object-contain" onError={() => setFailed(true)} />
       )}
     </div>
   )
@@ -31,53 +31,61 @@ function QrFrame({ src, alt, pending }: { src: string; alt: string; pending: str
 export default function Community() {
   const t = useT()
   return (
-    <section id="contact" className="scroll-mt-20 py-24" style={{ background: 'var(--bg-2-glass)' }}>
+    <section id="contact" className="scroll-mt-20 py-24 sm:py-28" style={{ background: 'var(--bg-2-glass)' }}>
       <div className="mx-auto max-w-6xl px-page">
         <SectionHead
           align="center"
           title={t(strings['community.title'])}
           desc={t(strings['community.desc'])}
         />
-        <div className="mx-auto grid max-w-2xl gap-4 sm:grid-cols-2">
-          {/* QQ：群号是这张卡最可操作的东西 —— QQ 可以直接搜号入群，
-              不必扫码。所以它独占一行、用等宽字并可复制，而不是塞在句尾括号里。 */}
+        <div className="mx-auto grid max-w-2xl gap-5 sm:grid-cols-2">
           <Reveal>
-            <div
-              className="flex h-full flex-col items-center rounded-lg border border-line p-6"
-              style={{ background: 'var(--panel)' }}
-            >
-              <div className="text-[15px] font-semibold text-head">{t(strings['footer.community.qq'])}</div>
-              <div className="mt-4">
+            <div className="apple-card apple-card-hover flex h-full flex-col items-center p-7">
+              <div className="text-[16px] font-bold tracking-[-0.01em] text-head">
+                {t(strings['footer.community.qq'])}
+              </div>
+              <div className="mt-5">
                 <QrFrame
                   src="/contact/qq-qr.png"
                   alt={t(strings['footer.community.qqAlt'])}
                   pending={t(strings['footer.community.qrPending'])}
                 />
               </div>
-              <div className="mt-auto flex w-full items-center justify-center gap-2 pt-4">
-                <span className="text-[12px] text-dim">{t(strings['community.qqNumberLabel'])}</span>
-                <span className="font-mono2 tnum text-[13px] font-semibold text-head">
-                  {t(strings['community.qqNumber'])}
-                </span>
-                <CopyButton text={t(strings['community.qqNumber'])} label={t(strings['copy.aria.number'])} />
+              <div className="mt-auto pt-5">
+                <div
+                  className="flex items-center justify-center gap-2 rounded-full border px-3.5 py-1.5"
+                  style={{ background: 'var(--pill-bg)', borderColor: 'var(--surface-border)' }}
+                >
+                  <span className="text-[12px] text-dim">{t(strings['community.qqNumberLabel'])}</span>
+                  <span className="font-mono2 tnum text-[13px] font-semibold text-head">
+                    {t(strings['community.qqNumber'])}
+                  </span>
+                  <CopyButton text={t(strings['community.qqNumber'])} label={t(strings['copy.aria.number'])} />
+                </div>
               </div>
             </div>
           </Reveal>
 
           <Reveal delay={80}>
-            <div
-              className="flex h-full flex-col items-center rounded-lg border border-line p-6"
-              style={{ background: 'var(--panel)' }}
-            >
-              <div className="text-[15px] font-semibold text-head">{t(strings['footer.community.wechat'])}</div>
-              <div className="mt-4">
+            <div className="apple-card apple-card-hover flex h-full flex-col items-center p-7">
+              <div className="text-[16px] font-bold tracking-[-0.01em] text-head">
+                {t(strings['footer.community.wechat'])}
+              </div>
+              <div className="mt-5">
                 <QrFrame
                   src="/contact/wechat-qr.png?v=4"
                   alt={t(strings['footer.community.wechatAlt'])}
                   pending={t(strings['footer.community.qrPending'])}
                 />
               </div>
-              <div className="mt-auto pt-4 text-[12px] text-dim">{t(strings['community.wechatNote'])}</div>
+              <div className="mt-auto pt-5">
+                <div
+                  className="rounded-full border px-3.5 py-1.5 text-[12px] text-dim"
+                  style={{ background: 'var(--pill-bg)', borderColor: 'var(--surface-border)' }}
+                >
+                  {t(strings['community.wechatNote'])}
+                </div>
+              </div>
             </div>
           </Reveal>
         </div>

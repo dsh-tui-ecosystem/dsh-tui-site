@@ -88,7 +88,7 @@ export default function Nav() {
             <span className="text-mist">dsh</span>-TUI
           </span>
         </a>
-        <span className="font-pixel hidden whitespace-nowrap rounded border border-line px-1.5 py-0.5 text-[8px] text-dim md:inline-block">
+        <span className="font-mono2 hidden whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[10.5px] font-medium text-dim md:inline-block" style={{ background: 'var(--badge-bg)', borderColor: 'var(--surface-border)' }}>
           public beta
         </span>
 
@@ -132,7 +132,8 @@ export default function Nav() {
           <a
             href={lang === 'en' ? '../' : './en/'}
             onClick={() => rememberLang(lang === 'en' ? 'zh' : 'en')}
-            className="btn-press font-mono2 whitespace-nowrap rounded border border-line px-2.5 py-1.5 text-[11.5px] text-dim transition-colors hover:border-[var(--mist)] hover:text-mist3"
+            className="btn-press font-mono2 whitespace-nowrap rounded-full border px-3 py-1.5 text-[11.5px] text-dim transition-colors hover:border-[var(--mist)] hover:text-mist3"
+            style={{ background: 'var(--badge-bg)', borderColor: 'var(--surface-border)' }}
             lang={lang === 'en' ? 'zh-CN' : 'en'}
             hrefLang={lang === 'en' ? 'zh-CN' : 'en'}
           >
@@ -140,24 +141,26 @@ export default function Nav() {
           </a>
           <button
             onClick={toggleTheme}
-            className="btn-press flex h-[30px] w-[30px] items-center justify-center rounded border border-line text-dim transition-colors hover:border-[var(--mist)] hover:text-mist3"
+            className="btn-press flex h-[32px] w-[32px] items-center justify-center rounded-full border text-dim transition-colors hover:border-[var(--mist)] hover:text-mist3"
+            style={{ background: 'var(--badge-bg)', borderColor: 'var(--surface-border)' }}
             aria-label={strings['nav.toggleTheme'][lang]}
             title={strings['nav.toggleTheme'][lang]}
           >
-            <Icon name="sun" size={16} className="theme-icon-sun" />
-            <Icon name="moon" size={16} className="theme-icon-moon" />
+            <Icon name="sun" size={15} className="theme-icon-sun" />
+            <Icon name="moon" size={15} className="theme-icon-moon" />
           </button>
           <a
             href="https://github.com/ccch1mneyyy/dsh-TUI"
             target="_blank"
             rel="noreferrer"
-            className="btn-press hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded bg-[var(--mist-solid)] px-3 py-1.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[var(--mist-solid-hover)] min-[420px]:flex"
+            className="btn-press hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--mist-solid)] px-3.5 py-1.5 text-[12.5px] font-semibold text-white shadow-sm transition-colors hover:bg-[var(--mist-solid-hover)] min-[420px]:flex"
           >
             <BrandIcon name="github" size={14} />
             <span className="tnum">GitHub{starDisplay ? <span className="hidden sm:inline">{` ★ ${starDisplay}`}</span> : null}</span>
           </a>
           <button
-            className="btn-press rounded border border-line p-1.5 text-dim lg:hidden"
+            className="btn-press rounded-full border p-1.5 text-dim lg:hidden"
+            style={{ background: 'var(--badge-bg)', borderColor: 'var(--surface-border)' }}
             onClick={() => setOpen((v) => !v)}
             aria-label={strings['nav.menu'][lang]}
             aria-expanded={open}

@@ -30,7 +30,10 @@ function MiniMeter() {
   const pct = CTX_SEQ[tick % CTX_SEQ.length]
   const fill = Math.round(pct / 10)
   return (
-    <div className="font-mono2 mt-4 space-y-2 overflow-x-auto rounded border border-soft p-3 text-[11px]" style={{ background: 'var(--bg-2)' }}>
+    <div
+      className="font-mono2 mt-5 space-y-2 overflow-x-auto rounded-xl border p-3.5 text-[11px]"
+      style={{ background: 'var(--bg-2)', borderColor: 'var(--surface-border)' }}
+    >
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-dim">
         <span>
           ctx{' '}
@@ -71,14 +74,14 @@ export default function Features() {
   }
 
   return (
-    <section id="features" className="relative py-24">
+    <section id="features" className="relative py-24 sm:py-28">
       <div className="mx-auto max-w-6xl px-page">
         <SectionHead
           title={t(strings['features.title'])}
           desc={t(strings['features.desc'])}
         />
         <div
-          className="grid gap-px overflow-hidden rounded-lg border border-line bg-[var(--line)] md:grid-cols-6"
+          className="grid gap-4 sm:gap-5 md:grid-cols-6"
           onPointerMove={onSpot}
         >
           {CELLS.map((c, i) => (
@@ -88,23 +91,24 @@ export default function Features() {
               variant="pop"
               className={`group ${c.span}`}
             >
-              <div
-                className="spot-cell h-full p-6 transition-colors duration-200 group-hover:bg-[var(--panel-2)]"
-                style={{ background: 'var(--panel)' }}
-              >
-                <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-md border border-line text-mist2 transition-colors group-hover:border-[var(--mist)] group-hover:text-mist3" style={{ background: 'var(--panel-2)' }}>
-                  <Icon name={CELL_ICONS[i]} size={16} />
+              <div className="apple-card apple-card-hover spot-cell flex h-full flex-col overflow-hidden p-6 sm:p-7">
+                <div
+                  className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border text-mist2 transition-colors group-hover:border-[var(--mist)] group-hover:text-mist3"
+                  style={{ background: 'var(--mist-wash)', borderColor: 'var(--surface-border)' }}
+                >
+                  <Icon name={CELL_ICONS[i]} size={18} />
                 </div>
-                <h3 className="text-[17px] font-bold text-head transition-colors group-hover:text-mist3">
+                <h3 className="text-[18px] font-bold tracking-[-0.015em] text-head transition-colors group-hover:text-mist3">
                   {c.title[lang]}
                 </h3>
-                <p className="mt-2.5 text-[13px] leading-[1.9] text-dim">{c.desc[lang]}</p>
+                <p className="mt-2.5 text-[13.5px] leading-[1.85] text-dim">{c.desc[lang]}</p>
                 {c.meter ? <MiniMeter /> : undefined}
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
                   {c.tags.map((tag) => (
                     <span
                       key={tag.zh}
-                      className="font-mono2 rounded border border-soft px-2 py-0.5 text-[10.5px] text-faint"
+                      className="font-mono2 rounded-full border px-2.5 py-0.5 text-[10.5px] text-faint"
+                      style={{ background: 'var(--pill-bg)', borderColor: 'var(--surface-border)' }}
                     >
                       {tag[lang]}
                     </span>

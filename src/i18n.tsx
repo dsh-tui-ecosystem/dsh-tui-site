@@ -70,9 +70,13 @@ export const strings = {
 
   'showcase.title': { zh: '界面预览', en: 'Interface preview' },
   'showcase.desc': {
-    zh: '真实截图，未加滤镜。Gentle Mist Blue 配色：雾蓝只承担品牌、焦点与高亮，正文保持中性灰；启动时通过 OSC 11 查询终端背景色，自动选择浅色/深色调色板。',
-    en: 'Real screenshots, no filters. Gentle Mist Blue palette: mist blue carries only brand, focus, and highlights while body text stays neutral gray; on launch the TUI queries the terminal background via OSC 11 and picks the light / dark palette automatically.',
+    zh: '来自实机终端的界面渲染，随页面浅色 / 深色与中英文模式实时切换。Gentle Mist Blue 雾蓝与樱族主题并存，启动时通过 OSC 11 自动匹配终端背景。',
+    en: 'Real terminal renders that follow the page light / dark theme and language in real time. Gentle Mist Blue and Sakura themes side by side, with OSC 11 auto-matching your terminal background on launch.',
   },
+  'showcase.zoom': { zh: '查看大图', en: 'Inspect full size' },
+  'showcase.close': { zh: '关闭预览', en: 'Close preview' },
+  'showcase.mode.light': { zh: '浅色渲染', en: 'Light render' },
+  'showcase.mode.dark': { zh: '深色渲染', en: 'Dark render' },
   'showcase.featured.title': {
     zh: '被 DeepSeek Harness 官方公众号收录',
     en: 'Featured by the DeepSeek Harness official account',
@@ -88,8 +92,8 @@ export const strings = {
 
   'install.title': { zh: 'npm 一条命令安装', en: 'One-command npm install' },
   'install.desc': {
-    zh: '前置条件：Node.js ^22.19 或 24 及以上、pnpm 11+、可用的终端 TTY；运行模型需要 DEEPSEEK_API_KEY。dsh CLI 由下面第一步一并装好，不用预先准备。启动后插件会在后台检查 npm 新版本，输入 /update 即可自动更新并重启恢复会话。',
-    en: 'Prerequisites: Node.js ^22.19 or 24+, pnpm 11+, and a working terminal TTY; running models requires DEEPSEEK_API_KEY. Step one below installs the dsh CLI, so you do not need it beforehand. After launch the plugin checks npm for new versions in the background — type /update to auto-update, restart, and resume the session.',
+    zh: '前置条件：当前 DSH 0.3.x 需 Node.js ^24.22.3 或 ≥26.13.1、pnpm 10+、可用的终端 TTY；启动后可通过 /auth、/provider 登录或配置 DEEPSEEK_API_KEY。dsh CLI 由下面第一步一并装好，更新时输入 /update 即可一键对齐整套版本并无缝恢复会话。',
+    en: 'Prerequisites: current DSH 0.3.x requires Node.js ^24.22.3 or >=26.13.1, pnpm 10+, and a working terminal TTY; sign in via /auth or /provider after launch, or set DEEPSEEK_API_KEY. Step one installs the dsh CLI together — type /update anytime to align the full stack and resume seamlessly.',
   },
   'install.alt.label': { zh: '备选 —— 手工加入 dsh 配置档', en: 'Alternative — add to a dsh profile manually' },
   'install.alt.or': { zh: '或', en: 'or' },
@@ -97,8 +101,8 @@ export const strings = {
 
   'bundle.title': { zh: '整合包安装（新手推荐）', en: 'Installer bundle (recommended for beginners)' },
   'bundle.desc': {
-    zh: '不想敲命令？下载整合包，解压后双击 install.bat（macOS / Linux 运行 sh install.sh），脚本会自动装好 Node、pnpm、dsh CLI 与 dsh-TUI，并引导配置 API Key。',
-    en: 'Prefer not to type commands? Download the bundle, extract it, and double-click install.bat (or run sh install.sh on macOS / Linux). The script installs Node, pnpm, the dsh CLI, and dsh-TUI, then walks you through the API key.',
+    zh: '不想敲命令？下载整合包，解压后双击 install.bat（macOS / Linux 运行 sh install.sh），脚本会自动装好 Node、pnpm、dsh CLI 与 dsh-TUI；Windows x64 也可在 GitHub Releases 直接下载全离线安装器 dsh-tui-setup-win-x64.exe。',
+    en: 'Prefer not to type commands? Download the bundle, extract it, and double-click install.bat (or run sh install.sh on macOS / Linux) to install Node, pnpm, the dsh CLI, and dsh-TUI automatically. Windows x64 users can also grab the offline installer dsh-tui-setup-win-x64.exe from GitHub Releases.',
   },
   'bundle.download': { zh: '下载整合包', en: 'Download bundle' },
   'bundle.mirror': { zh: 'GitHub 镜像', en: 'GitHub mirror' },
@@ -138,10 +142,12 @@ export const strings = {
 
   'changelog.title': { zh: '更新动态', en: "What's new" },
   'changelog.desc': {
-    zh: '事实核对自仓库提交记录与 npm 发布时间；完整发布记录见 GitHub Releases。',
-    en: 'Facts cross-checked against repo commits and npm publish times; full notes on GitHub Releases.',
+    zh: '同步自仓库 Release Notes 与 npm 发布记录，目前已更新至 v0.21.3（适配 DSH 0.3.0-rc.2）。',
+    en: 'Synced with repository Release Notes and npm publishes, up to date through v0.21.3 (DSH 0.3.0-rc.2).',
   },
   'changelog.more': { zh: '全部发布记录', en: 'All releases' },
+  'changelog.expand': { zh: '展开更早 {n} 个版本', en: 'Show {n} earlier releases' },
+  'changelog.collapse': { zh: '收起历史版本', en: 'Collapse older releases' },
 
   'guides.title': { zh: '深入了解 dsh-TUI', en: 'Dive deeper into dsh-TUI' },
   'guides.desc': {
@@ -319,27 +325,80 @@ export const FEATURE_CELLS: FeatureCellData[] = [
 ]
 
 export interface ShowcaseShot {
-  src: string
-  avif: string
-  webp: string
-  cap: Pair
-  file: string
+  id: string
+  fileBase: 'f-workspace' | 'f-kernels' | 'f-themes' | 'hero'
+  width: number
+  height: number
+  tab: Pair
+  title: Pair
+  desc: Pair
+  alt: Pair
 }
 
 export const SHOWCASE_SHOTS: ShowcaseShot[] = [
   {
-    src: './shots/splash.png',
-    avif: './shots/splash-800.avif 800w, ./shots/splash-1600.avif 1600w',
-    webp: './shots/splash-800.webp 800w, ./shots/splash-1600.webp 1600w',
-    cap: { zh: '首屏 —— 像素鲸鱼顶栏 · 双流光大字 · 工作状态行', en: 'Splash — pixel-whale top bar · dual-shine wordmark · status line' },
-    file: 'splash.png',
+    id: 'workspace',
+    fileBase: 'f-workspace',
+    width: 2400,
+    height: 1560,
+    tab: { zh: '分屏工作台', en: 'Workspace' },
+    title: { zh: '分屏工作台、分栏 Diff 与 Agent Teams', en: 'Split workspace, side-by-side Diff & Agent Teams' },
+    desc: {
+      zh: '流式思考、双栏代码对比、Ctrl+B 可调宽侧栏（9 个内置面板与任务时间线）、分段上下文进度条与实时 TPS 仪表，全部原生渲染在终端里。',
+      en: 'Streaming thinking, side-by-side diffs, resizable Ctrl+B sidebars (9 built-in panels plus task timeline), segmented context bar, and live TPS gauge — all rendered natively in the terminal.',
+    },
+    alt: {
+      zh: 'dsh-TUI 实机渲染分屏工作台：像素鲸鱼顶栏、流式思考、分栏 Diff、Agent Team 侧栏与底部状态栏',
+      en: 'dsh-TUI split workspace render: pixel whale header, streaming thinking, split diff, Agent Team sidebar, and status bar',
+    },
   },
   {
-    src: './shots/working-line.png',
-    avif: './shots/working-line-800.avif 800w, ./shots/working-line-1600.avif 1600w',
-    webp: './shots/working-line-800.webp 800w, ./shots/working-line-1600.webp 1600w',
-    cap: { zh: '工作中 —— 工具卡 · Todos 面板 · 上下文进度条 + TPS 仪表', en: 'Working — tool cards · Todos panel · context progress bar + TPS gauge' },
-    file: 'working-line.png',
+    id: 'kernels',
+    fileBase: 'f-kernels',
+    width: 2400,
+    height: 1800,
+    tab: { zh: '三大内核', en: 'Multi-kernel' },
+    title: { zh: '一套终端界面，连接多种编程内核', en: 'One terminal interface, multiple coding kernels' },
+    desc: {
+      zh: '/kernel 随时切换 DSH、Claude 与 Codex（及 ACP Agent），自带雾蓝、陶土橙、薰衣草紫专属主题与像素陪伴；dsh-tui migrate 无损导入历史会话。',
+      en: 'Switch between DSH, Claude, and Codex (plus ACP agents) anytime via /kernel — each with its own brand theme and pixel companion; import history read-only with dsh-tui migrate.',
+    },
+    alt: {
+      zh: 'dsh-TUI 三大内核实机渲染：DeepSeek 雾蓝、Claude 陶土橙、Codex 薰衣草紫与启动落地页',
+      en: 'dsh-TUI multi-kernel render: DeepSeek Mist Blue, Claude Terracotta, Codex Lavender, and launchpad',
+    },
+  },
+  {
+    id: 'themes',
+    fileBase: 'f-themes',
+    width: 2400,
+    height: 1600,
+    tab: { zh: '两族主题', en: 'Themes' },
+    title: { zh: '两族六套主题：雾蓝与樱', en: 'Two theme families, six palettes: Mist & Sakura' },
+    desc: {
+      zh: '/theme 打开带实时预览的选择器。雾蓝与樱族各有浅色、深色和 16 色 ANSI 回退，auto 自动跟随终端背景，也支持 ~/.dsh-tui/themes/ 自定义 JSON。',
+      en: '/theme opens a live-preview picker. Both Mist Blue and Sakura ship light, dark, and 16-color ANSI fallbacks, auto-matching your terminal or loading custom JSON from ~/.dsh-tui/themes/.',
+    },
+    alt: {
+      zh: 'dsh-TUI 樱族主题实机渲染：后方为 pink-day 浅色、前方为 pink-night 深色',
+      en: 'dsh-TUI Sakura theme render: pink-day light in back, pink-night dark in front',
+    },
+  },
+  {
+    id: 'overview',
+    fileBase: 'hero',
+    width: 2400,
+    height: 1260,
+    tab: { zh: '全景总览', en: 'Overview' },
+    title: { zh: '浅色分屏与深色启动页同框呈现', en: 'Light split workspace & dark launchpad at a glance' },
+    desc: {
+      zh: '零核心改动、纯插件挂载在 DeepSeek Harness 之上，装上即用，卸了不留补丁；Windows / macOS / Linux 一致体验。',
+      en: 'Zero core edits, pure plugin mounting on top of DeepSeek Harness — install and go, uninstall cleanly across Windows, macOS, and Linux.',
+    },
+    alt: {
+      zh: 'dsh-TUI 全景总览渲染：浅色分屏工作台与深色启动页',
+      en: 'dsh-TUI overview render showing light split workspace and dark launchpad',
+    },
   },
 ]
 
@@ -354,7 +413,7 @@ export const INSTALL_STEPS: { no: string; title: Pair; cmd: string; note: Pair }
     no: '2',
     title: { zh: '启动', en: 'Launch' },
     cmd: 'dsh-tui',
-    note: { zh: '首次运行自动初始化 dsh-tui profile（需 pnpm 11+）。', en: 'First run auto-initializes the dsh-tui profile (requires pnpm 11+).' },
+    note: { zh: '首次运行自动初始化 dsh-tui profile（需 pnpm 10+）。', en: 'First run auto-initializes the dsh-tui profile (requires pnpm 10+).' },
   },
   {
     no: '3',
@@ -400,6 +459,96 @@ export const COMMAND_GROUPS: { name: Pair; en: string; cmds: string[] }[] = [
 /** 更新动态条目。事实来源：仓库 git 提交记录 + npm 发布时间（详见调研记录），
  *  日期为 npm UTC 发布日。 */
 export const CHANGELOG_ENTRIES: { version: string; date: string; title: Pair; desc: Pair }[] = [
+  {
+    version: 'v0.21.3',
+    date: '2026-12-15',
+    title: { zh: '适配 DSH 0.3.0-rc.2、防空会话落盘与动态模型徽章', en: 'DSH 0.3.0-rc.2, deferred empty-session writes & dynamic model badges' },
+    desc: {
+      zh: '主验证内核推进到 DSH 0.3.0-rc.2（继续兼容 0.3.0-rc.1 与 0.2.2-rc.5 线）；启动、/new 与空闲策略切换不再落盘无对话的空壳 JSONL；/model 改为读取宿主动态 badge（显示最新 1214 而非写死旧标记）；完善 dsh-tui update --help 参数校验与 /copy N 用法提示，在线安装器与文档的 Node 门槛同步至 ^24.22.3 || >=26.13.1。',
+      en: 'Advances primary verification to DSH 0.3.0-rc.2 (keeping 0.3.0-rc.1 and 0.2.2-rc.5 compatible); defers JSONL persistence on launch, /new, and idle policy switches until first user input; /model now reads host-reported LlmModelInfo.badge dynamically; tightens dsh-tui update argument handling and /copy N hints, syncing installer Node requirements to ^24.22.3 || >=26.13.1.',
+    },
+  },
+  {
+    version: 'v0.21.2',
+    date: '2026-12-13',
+    title: { zh: '/update 补丁自愈、/copy [N] 与彩色半块字符缩略图', en: '/update patch sync fix, /copy [N] & half-block image thumbnails' },
+    desc: {
+      zh: '修复 npm 全局布局下 /update 漏同步 cordis.patch.yml 导致 0.3.0-rc.1 无法启动的根因并加入自愈；新增 /copy [N] 复制第 N 条回复、无 Kitty/Sixel 图形协议终端下的彩色半块字符缩略图、apply_patch 卡片点名文件、技能命令携带粘贴图片，以及 tmux 中的显式 Sixel 图片预览。',
+      en: 'Fixes npm global /update missing cordis.patch.yml sync on DSH 0.3.0-rc.1 with automatic self-healing; adds /copy [N], colored half-block image thumbnails for terminals without Kitty/Sixel, file-named apply_patch cards, pasted image attachments on skill commands, and explicit Sixel previews inside tmux.',
+    },
+  },
+  {
+    version: 'v0.21.1',
+    date: '2026-12-13',
+    title: { zh: '适配 DSH 0.3.0-rc.1 与离线安装器精准配对', en: 'DSH 0.3.0-rc.1 support & matched offline installer runtime' },
+    desc: {
+      zh: '主验证内核从 0.3.0-alpha.1 推进到 0.3.0 首个候选版本 0.3.0-rc.1；Windows 离线安装器改为仅捆绑随附 Node 可启动的引擎、并只复用能运行该引擎的系统 Node，避免跨线错配。',
+      en: 'Advances the primary verified kernel from 0.3.0-alpha.1 to DSH 0.3.0-rc.1; the Windows offline installer now bundles only an engine runnable by its packaged Node and only reuses compatible system Node runtimes.',
+    },
+  },
+  {
+    version: 'v0.21.0',
+    date: '2026-12-12',
+    title: { zh: 'DSH 0.3.0 线、任务时间线侧栏、插件侧栏与启动提速', en: 'DSH 0.3.0 line, timeline & plugin sidebars & faster startup' },
+    desc: {
+      zh: '主验证内核推进到 DSH 0.3.0-alpha.1（/update 按当前 Node 自动选最高可运行引擎）；为 0.3.0 可选 timeline 插件加入任务时间线侧栏，大幅缩短启动耗时；新增插件管理侧栏、present 内嵌图片预览、VS Code 通知跳回与「本次 / 累计」缓存命中率，并集中修复长会话内存与恢复体验。',
+      en: 'Moves primary support to DSH 0.3.0-alpha.1 (with Node-aware /update engine selection); adds a task timeline sidebar for the optional 0.3.0 timeline plugin and cuts startup latency; introduces a plugin manager sidebar, inline image previews in present cards, VS Code click-to-jump notifications, and session/cumulative cache hit rates.',
+    },
+  },
+  {
+    version: 'v0.20.2',
+    date: '2026-11-19',
+    title: { zh: 'present 交付卡、POSIX 原地重启与 DSH 0.2.2-rc.5', en: 'present delivery cards, POSIX in-place restart & DSH 0.2.2-rc.5' },
+    desc: {
+      zh: '适配 DSH 0.2.2-rc.5；为 present 工具新增专用交付卡，/restart 与 /update 在 POSIX 终端上原地 exec 替换进程；修复 Windows /update 引擎解析、全屏跨页选区复制、@ 模糊补全缓存与 Linux 桌面处理器问题。',
+      en: 'Adds DSH 0.2.2-rc.5 support, dedicated delivery cards for the present tool, and POSIX in-place exec for /restart and /update; fixes Windows /update resolution, cross-page fullscreen selection copy, @ fuzzy completion caching, and Linux desktop handlers.',
+    },
+  },
+  {
+    version: 'v0.20.1',
+    date: '2026-11-14',
+    title: { zh: '插件 @ 补全注入与 DSH 0.2.2-rc.3', en: 'Plugin @ completion items & DSH 0.2.2-rc.3' },
+    desc: {
+      zh: '适配 DSH 0.2.2-rc.3；开放插件向输入框 @ 补全列表注入自定义条目；修复全新 profile 迁移找不到宿主框架包、Claude 内核在 SDK 未就绪时误报未安装，以及更新/退出时子进程 stderr 尾部的崩溃。',
+      en: 'Supports DSH 0.2.2-rc.3 and lets plugins contribute rows to the input @ completion menu; fixes migration on fresh profiles, false "not installed" Claude SDK errors, and stderr-tail crashes on update or exit.',
+    },
+  },
+  {
+    version: 'v0.20.0',
+    date: '2026-11-13',
+    title: { zh: '全流程系统通知、git hunk Diff 与 DSH 0.2.2-rc.2', en: 'Approval/plan OS notifications, git-hunk diffs & DSH 0.2.2-rc.2' },
+    desc: {
+      zh: '适配 DSH 0.2.2-rc.2；把系统通知扩展到等待授权、等待提问与计划评审；单栏 Edit/Write diff 改按 git hunk 呈现更清晰，并修复窄终端重绘、局部压缩摘要与账号通知生命周期问题。',
+      en: 'Supports DSH 0.2.2-rc.2; extends OS notifications to permission approvals, questions, and plan reviews; renders single-column Edit/Write diffs as clean git hunks alongside narrow-terminal redraw and summary fixes.',
+    },
+  },
+  {
+    version: 'v0.19.0',
+    date: '2026-11-06',
+    title: { zh: '一次 /update 对齐整套版本与 DSH 0.2.2-rc.1', en: 'Unified /update across TUI, engine & launcher + DSH 0.2.2-rc.1' },
+    desc: {
+      zh: '适配 DSH 0.2.2-rc.1；一次 /update 即可同步对齐 TUI、全局 dsh 引擎与全局启动器；集中修复会话恢复、/btw 输入、子代理失败提示与 Codex 后端命令输出等一批问题。',
+      en: 'Supports DSH 0.2.2-rc.1; a single /update now aligns the TUI, global dsh engine, and global launcher together, alongside fixes for session resume, /btw input, sub-agent failure notices, and Codex command output.',
+    },
+  },
+  {
+    version: 'v0.18.0',
+    date: '2026-11-01',
+    title: { zh: '首次引导登录、Git Worktree 与插件授权生命周期', en: 'Onboarding auth/keys, Git worktrees & plugin grant lifecycle' },
+    desc: {
+      zh: '适配 DSH 0.2.1-rc.5（兼容 rc.4）；首次启动引导支持直接登录订阅账号或配置模型 API Key；接入官方 Git 工作树（create_worktree）实验包，并让插件权限随安装、启用、关闭与卸载自动授予和撤销。',
+      en: 'Supports DSH 0.2.1-rc.5 (rc.4 compatible); onboarding now lets you sign in or add an API key directly; integrates the official Git worktree experimental package and ties plugin permission grants to install, enable, disable, and uninstall.',
+    },
+  },
+  {
+    version: 'v0.17.0',
+    date: '2026-10-24',
+    title: { zh: '独立无界面 CLI（dst）、Windows 离线安装器与 /settings 分页', en: 'Headless CLI (dst), Windows offline installer & tabbed /settings' },
+    desc: {
+      zh: '适配 DSH 0.2.1-rc.3；新增无界面脚本入口 dst（dst run / -p / dst cli）、免管理员 Windows 离线安装程序 dsh-tui-setup-win-x64.exe、/settings 常规/插件分页、插件底栏字段自定义排序，并让状态栏与补全实时跟随会话工作目录。',
+      en: 'Supports DSH 0.2.1-rc.3; introduces the standalone headless CLI (dst), admin-free Windows offline installer (dsh-tui-setup-win-x64.exe), tabbed /settings, customizable plugin status-bar field ordering, and live working-directory tracking.',
+    },
+  },
   {
     version: 'v0.16.1',
     date: '2026-10-17',
@@ -621,8 +770,8 @@ export const FAQ_ITEMS: { question: Pair; answer: Pair }[] = [
   {
     question: { zh: '如何安装 dsh-TUI？', en: 'How do I install dsh-TUI?' },
     answer: {
-      zh: '准备 Node.js ^22.19 或 24 及以上版本与 pnpm 11+，全局安装官方 dsh CLI 和 dsh-TUI 插件，然后运行 dsh-tui 即可启动。运行模型还需要配置 DEEPSEEK_API_KEY。',
-      en: 'Get Node.js ^22.19 or version 24+ and pnpm 11+, globally install the official dsh CLI and the dsh-TUI plugin, then run dsh-tui to start. Running models also requires a configured DEEPSEEK_API_KEY.',
+      zh: '准备 Node.js ^24.22.3 或 ≥26.13.1（DSH 0.3.x）与 pnpm 10+，全局安装官方 dsh CLI 和 dsh-TUI 插件，然后运行 dsh-tui（或 dst）即可启动；也可直接下载一键整合包或 Windows 离线安装器。',
+      en: 'Get Node.js ^24.22.3 or >=26.13.1 (for DSH 0.3.x) and pnpm 10+, globally install the official dsh CLI and dsh-TUI plugin, then run dsh-tui (or dst) — or use the one-click setup bundle / Windows offline installer.',
     },
   },
   {

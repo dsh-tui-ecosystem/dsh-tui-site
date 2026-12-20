@@ -21,18 +21,18 @@
   ],
   "screenshots": [
     {
-      "src": "/shots/splash.png",
-      "sizes": "2559x1400",
-      "type": "image/png",
+      "src": "/shots/readme-f-workspace-zh-light.webp",
+      "sizes": "2400x1560",
+      "type": "image/webp",
       "form_factor": "wide",
-      "label": "dsh-TUI terminal interface"
+      "label": "dsh-TUI split workspace, diff and Agent Teams"
     },
     {
-      "src": "/shots/working-line.png",
-      "sizes": "1600x846",
-      "type": "image/png",
+      "src": "/shots/readme-f-kernels-zh-light.webp",
+      "sizes": "2400x1800",
+      "type": "image/webp",
       "form_factor": "wide",
-      "label": "dsh-TUI live agent status and tool cards"
+      "label": "dsh-TUI multi-kernel workspace (DSH, Claude, Codex)"
     }
   ]
 }

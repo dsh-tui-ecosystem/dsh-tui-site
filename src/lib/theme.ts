@@ -1,3 +1,7 @@
+import { useSyncExternalStore } from 'react'
+
+export type Theme = 'light' | 'dark'
+
 /** 主题翻转会同时改动全站近千个元素的 color / background / border，
  *  这些过渡一起触发就会糊成一片，所以切换期间整体压掉过渡，让它瞬切。
  *
@@ -17,7 +21,7 @@ function withoutTransitions(swap: () => void) {
 /** 亮 / 暗切换，并记进 localStorage（index.html 首屏脚本会读它） */
 export function toggleTheme() {
   withoutTransitions(() => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+    const next: Theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
     document.documentElement.dataset.theme = next
     try {
       localStorage.setItem('dsh-tui-theme', next)
@@ -25,4 +29,23 @@ export function toggleTheme() {
       /* ignore */
     }
   })
+}
+
+function subscribeTheme(onChange: () => void) {
+  const obs = new MutationObserver(onChange)
+  obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+  return () => obs.disconnect()
+}
+
+function getThemeSnapshot(): Theme {
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
+}
+
+function getServerThemeSnapshot(): Theme {
+  return 'light'
+}
+
+/** 订阅当前文档的浅 / 深色主题（SSR 安全，客户端零额外重渲染） */
+export function useTheme(): Theme {
+  return useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot)
 }
